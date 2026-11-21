@@ -1,7 +1,7 @@
 ---
 layout: page.njk
 title: "About Mike Street"
-description: "Mike Street is CTO and Lead Developer at Liquid Light in Brighton, specialising in PHP, JavaScript, CI/CD, DevOps and process-driven web development."
+description: "Mike Street is CTO at Liquid Light in Brighton, specialising in PHP, JavaScript, CI/CD, DevOps and process-driven web development."
 permalink: /about/
 eleventyNavigation:
   key: About
@@ -10,55 +10,78 @@ eleventyNavigation:
 
 # About Mike Street
 
-I am a process driven fullstack developer who specialises in **PHP**, **MySQL**, **(S)CSS**, **JavaScript** & **jQuery** (yes, it's still a thing), **CI/CD** and **DevOps**. I enjoy finding better, faster, more efficient ways of doings things and am driven by automating as much as possible. From code minification to spreadsheets, I geek out on making things work.
+I'm CTO at [Liquid Light](https://www.liquidlight.co.uk/), a web agency on the south coast of England, where I run the development team. I live just outside Brighton with my family, and when I'm not at a keyboard I'm usually on a bike (indoors or out), drinking a decent coffee or beer, waiting for the 3D printer to finish something or working on one of my side-projects.
 
-## A brief history
+I am very process-orientated and love to help improve workflows, efficiencies and productivity. CI pipelines, deployments, TYPO3 builds, how a team runs its week: if something can be made easier, better or faster, I'll want to have a go at it. I've been building websites professionally since 2008, and I'm still learning something new most weeks (usually by breaking it first).
 
-I am currently a CTO & Lead Developer for [Liquid Light](https://www.liquidlight.co.uk/); a web agency based on the South Coast of the UK and have worked there since 2014. Starting as a front-end developer, I worked my way up to Director level and leading the development team. Before then, I started work at [Bozboz](https://www.bozboz.co.uk/) in 2008 as a work experience kid before taking a part-time job there. Over several years I was promoted to Senior Frontend Developer - working with the Systems Administrator and Senior Backend developer to push the development team forward.
+I enjoy getting stuck in and, if time allows, I will experiment and investigate to find the right solution. Sometimes things don't stick, but more often than not I'll find a way to make it work. Whether it's adventurous DIY, building website crawlers or running a conference, I will hold my hand up if something doesn't work and dissect the failures—along with the wins.
 
-In every role, I look for optimisations and performance enhancements, and not just in our websites.
+## What I'm up to at the moment
 
-## A long history
+- [Steeplejack](https://steeplejack.mikestreety.co.uk/): technical audits for websites, covering performance, on-site SEO and the things that quietly break when nobody's looking
+- [SubscribeTo](https://subscribeto.mikestreety.co.uk/): a directory for finding your next email newsletter, RSS feed or podcast, all in one place
+- [mayfly.live](https://mayfly.live/): live preview environments for DDEV-powered sites. Send anyone a link to exactly what you're seeing, with multiple branches live at once
+- [Indoor Racing League](https://irl.mikestreety.co.uk/): a handicapped Zwift racing league for [Hovélo](https://hovelo.co.uk/), the cycling club I started. You're really racing against yourself, so the strong riders don't win every week
+- [alehouse.rocks](https://alehouse.rocks/): a searchable record of every beer I've reviewed, and one of the longest-running things I've made
 
-### Bozboz
+## Working with me
 
-When starting at **Bozboz**, they wrote plain CSS and used Dreamweaver - editing files over FTP without any source control. Within a few years, I had implemented using [**Less**](/category/less/) to write better CSS, which quickly moved onto [**SCSS**](/category/scss/). With the introduction of SCSS, I moved the front-end stack onto [**Gulp**](/category/gulp/) to help us optimise CSS, JS and Images. I then prototyped a **development environment** - where each developer had a local server to run local versions of the websites using **Linux** and Webmin. The initial process of this is outlined in [Setting up a local development server](/blog/setting-up-a-local-development-server/). Naturally, this process fed into setting up [**Git**](/category/git/) and centrally hosting our repositories on **Gitlab**. I also helped develop a custom CLI for deploying, cloning, migrating and creating development and live websites. Alongside the front-end improvements, I was also [learning **PHP**](/category/php/) and improving my **SysAdmin** skills.
+Alongside Liquid Light, I take on a small amount of freelance work. I'm happy to help with:
 
-Outside of the development processes, I encouraged the company to swap from Skype to **Slack** for more asynchronous communication, I built a user-friendly time logging interface and allowed **Trello** (another tool I introduced) to be updated via commit messages.
+- **Team processes**: how your developers work, ship and support each other
+- **Technical audits**: performance, on-site SEO and digging into bugs nobody can explain, either through [Steeplejack](https://steeplejack.mikestreety.co.uk/) or hands-on
+- **Small development jobs**: adding a bit of functionality or making changes to an existing website
 
-When I started at Bozboz there were 9 employees, when I moved on 4.5 years later, there were 35. I am by no means saying my processes and optimisations were the reason for this growth, but they allowed the development team to scale from the two others and me when I joined to the 8 people that worked there when I left.
+If any of that sounds useful, [get in touch](/contact/).
 
-### Liquid Light
+## The longer story
 
-In 2014 I moved to Liquid Light as a Frontend developer and it felt like taking a few steps back. Fortunately, I was able to learn from my implementations at Bozboz and quickly help get Slack, Trello, Git and Gitlab in place, while developing a new front-end pipeline using Gulp, SCSS and all the other goodies included.
+This part is mostly a record of things I've changed along the way. It's partly for you and partly for me, because it's nice to look back and see that it all adds up.
 
-Once I was at a comfortable baseline, I could start exploring and pushing forward. My first task was to create an [**SVG** sprite workflow](/blog/working-with-svgs-in-sprites/) which was iterated and folded into the [**Gulp** pipeline](/blog/creating-svg-sprites-using-gulp-and-sass/). I also created a [SCSS Typography framework](/blog/responsive-typography-in-scss/) and created my first [**Vue** web application](/blog/building-a-vue-v2-js-app-using-vue-router/) for an internal tool.
+### Bozboz (2008 to 2014)
 
-I started looking into [**Gitlab CI**](/category/gitlab-ci/) - after a previous developer had got the groundwork setup, I picked it up and expanding the initial PHP Lint into a suite of **linting** tools available as CI tools as well as being able to run locally so you don't have to wait for your work to be pushed to Gitlab to confirm the conventions. We now run **[PHP Coding Standards Fixer](https://cs.symfony.com/)**, **[ESLint](https://eslint.org/)** and **[Stylelint](https://stylelint.io/)** to ensure our code stays up-to-date with out conventions. Furthermore, I have implemented the use of **[editorconfig](https://editorconfig.org/)**.
+I started at Bozboz as a work experience student in 2008. That turned into a part-time job, grew into a full-time front-end developer role and eventually led to Senior Frontend Developer. In roughly four and a half years the company grew from 9 people to 35, and the dev team from 3 to 8.
 
-With the progression of **[TYPO3](/category/typo3/)**, we needed to convert all of our projects to using **Composer**. I researched and [utilised our self-hosted **Gitlab**](/blog/build-and-release-composer-packages-using-a-self-hosted-gitlab/) to host our own private packages. Once completed I set out a workflow for our upgrade chain which includes converting to the use of **`.env` files** rather than committing secrets to the Git repositories.
+My first big change was getting the team off FTP and onto Git, with our own hosted GitLab instance. Once I'd had a taste of it, I couldn't stop. We moved from plain CSS to Less and then SCSS, and integrated a Gulp build pipeline. I set up internal servers to enable asynchronous work and built a CLI tool for deploying and migrating sites. I also brought in Slack, a time-logging interface, and Trello with a tool which updated status based on commit messages.
 
-To optimise our workflow further, I created a deployment workflow with **[PHP Deployer](/blog/automatically-deploying-your-lumen-app-with-php-deployer-and-zero-downtime-so-you-dont-have-to-manually-do-it/)** and integrated it into our Gitlab CI process. All our SSH connections now go through a **Bastion/Jump server**, which means we can lock down incoming connections to just those IPs and ensure tight security on the interim servers.
+I also helped build a new Laravel-based CMS to replace an esoteric one a freelancer had built.
 
-For both the CI processes and a requirement for some of our clients, I created several **[Docker](/category/docker/)** images, fine-tuning and ensuring they are as lean and optimised as possible. Similar to the packages, I developed a CI pipeline which built and pushed the Docker images to the private, [Gitlab-hosted registry](/blog/deploying-a-docker-image-to-a-remote-private-registry-with-gitlab-ci/).
+### Liquid Light (2014 to now)
 
-To keep packages and dependencies up-to-date, I set up **Renovate** to run regularly on our private Gitlab repositories.
+I joined Liquid Light as the sole front-end developer and, once I'd got my feet under the table, I spent a lot of time picking up the jobs around the edges, including starting to implement conventions and processes to aid development. From there I moved to Senior Front-End Developer. In 2020, when the existing directors wanted to take a step back, they asked if I'd take over as CTO.
 
-### Side-projects
+The role had been very business-focused, and I wanted it to be about the people. I've implemented regular get-togethers for the developers along with increasing 1:1s and introducing show-and-tells. I've made a point of being someone people can come to when something is wrong, rather than a "C-suite" exec who is above everyone.
 
-When not working, I like to keep busy with web-related side-projects - you can see some of them on the [projects page](/projects/).
+As a business, we've become far more people-focused too: shorter hours, nine-day fortnights and plenty of smaller changes that put people ahead of profit. The result is a happier, more collaborative team that's always improving how we work. I'm prouder of that than any pipeline.
 
-When getting and using Vue.js, I was approached to [write a book](https://www.packtpub.com/product/vuejs-2x-by-example/9781788293464) on the subject. I've also written [copious amounts of blog posts](/diary/) on this very site.
+There's been plenty of technical work as well. The biggest change was moving from a shared internal development server to local development, so several people can work on the same project on different tasks without treading on each other's toes. I have also:
 
-Talking of this site, it has had many iterations, from **Wordpress** to **CraftCMS** to it's current version which is built with **11ty**.
+- built an SVG sprite workflow, a SCSS typography framework and an internal Vue web app
+- grown a bit of PHP linting into a full CI suite (PHP Coding Standards Fixer, ESLint, Stylelint) and adopted EditorConfig
+- moved projects to Composer, with private packages served from our own self-hosted Packagist
+- switched configuration to .env files, then moved secrets into a self-hosted Infisical instance, with GitLab CI authenticating over OIDC
+- created a zero-downtime deployment workflow with PHP Deployer, with SSH access going through a bastion server
+- built lean Docker images and a pipeline that pushes them to our private GitLab registry
+- sped up CI with shared caching on self-hosted S3-compatible storage (MinIO, then RustFS)
+- set up Renovate to keep dependencies up to date
 
-In 2020 I [**interviewed 8 web-folk**](https://behindthesource.mikestreety.co.uk/interviews/) for a side-project called [Behind the Source](https://behindthesource.mikestreety.co.uk/). This was followed in 2022 by a [**Podcast**](https://behindthesource.mikestreety.co.uk/podcasts/), talking about tech for people who want to get into a specific topic. We spoke about **Svelte**, **Umbraco**, **jQuery**, **Design Systems**, **Gitpod** and **Coolify**.
+The way we work day to day has probably changed the most. When I joined, we weren't even using Git. Now every change goes through code review and needs a code owner's approval before it's merged, which matters more than ever now that AI is writing more of the code. None of that happened overnight. I've brought it in a step at a time, so each change has a chance to stick before the next one arrives.
 
-I also featured on [Series 5](https://makelifeworkpodcast.com/tag/season-5/) of the **Make Life Work** podcast alongside Si and Sam, featured as an "[**On the Side**](http://ontheside.network/)" takeover.
+None of it is finished, and that's the bit I enjoy.
 
-In my time I have also organised several mini-conferences, starting with [**Points**](/category/events/) and moving onto [**Bytes**](https://www.bytesconf.co.uk/). Running these events also gave me the opportunity to feature in the, then, [**.net magazine**](https://www.mikestreety.co.uk/blog/start-your-own-event/).
+## Outside the day job
 
-I review beers and [post them online](https://alehouse.rocks/) to create a searchable, filterable and stat-gathering 11ty powered website. It uses **Cloudflare Workers** to convert Untappd reviews to **JSON**, this is then absorbed by a **Netlify function** to commit to the repository.
+The "let's see what happens" side of me has led to a few things over the years:
+
+- I wrote a book, [Vue.js 2.x by Example](/projects/vuejs-2x-by-example/), for Packt Publishing
+- I organised the [Points](/blog/points/) and [Bytes](/projects/bytes-conf/) mini-conferences for a few years each, with Liquid Light's support, and was featured in .net magazine for it
+- I interviewed eight web professionals for [Behind the Source](/projects/behind-the-source/) in 2020, and turned it into a podcast in 2022
+- I appeared on series 5 of the [Make Life Work](https://makelifeworkpodcast.com/tag/season-5/) podcast
+- I started the [Hovélo](https://hovelo.co.uk/) cycling club around 2014. I've since moved away, but the club's still going and I still ride with them now and then. I've also built a couple of bikes myself
+- I made an [RSS reader](/blog/socket-rss-making-rss-your-mindless-scrolling-app/) in the hopes of having a central website to catch up on my feeds
+- I started building a data aggregator to pull in everything from Last.fm, Garmin, Strava, Spotify, Untappd, Letterboxd and more, hoping to automate my [stats](/stats) page. The volume of data swiftly outgrew the hosting plan, and more and more services are restricting their APIs
+
+This site has been running in one form or another for years, on WordPress, then CraftCMS, and now 11ty.
 
 <div class="cta-box">
 	<div class="container">
