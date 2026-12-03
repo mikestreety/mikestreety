@@ -7,9 +7,16 @@
 // re-captured once a week. The processed images are copied into the output
 // folder by app/filters/images.js once the build has finished.
 //
+// When the screenshot service can't capture a site in time it still responds
+// with a 200, but the body is an SVG of the 11ty logo. That fallback must not
+// be cached (or shown), so the screenshot is fetched here, checked, and only
+// the real image is handed to Eleventy Image.
+//
 // A project can set `screenshot: /assets/img/...` in its front matter to use
 // its own image instead, or `noScreenshot: true` to skip it entirely.
 const path = require('path');
+
+const Fetch = require('@11ty/eleventy-fetch');
 
 const CACHE_DIR = '.cache/images';
 const URL_PATH = '/assets/img/processed/';
@@ -22,21 +29,22 @@ module.exports = async function (link, title, override, size = 'large') {
 
 	const { default: Image } = await import('@11ty/eleventy-img');
 
-	const source = override
-		? path.join(SOURCE_DIR, override.replace(/^\/assets\/img\//, ''))
-		: `https://v1.screenshot.11ty.dev/${encodeURIComponent(link)}/opengraph/`;
-
 	try {
+		const source = override
+			? path.join(SOURCE_DIR, override.replace(/^\/assets\/img\//, ''))
+			: await fetchScreenshot(link);
+
+		if (!source) {
+			console.warn(`[projectScreenshot] The screenshot service could not capture ${title} (${link}), it will be retried on the next build`);
+			return '';
+		}
+
 		const metadata = await Image(source, {
 			formats: ['webp', 'jpeg'],
 			widths: [600, 1200],
 			outputDir: CACHE_DIR,
 			urlPath: URL_PATH,
 			filenameFormat: (id, src, width, format) => `screenshot-${id}-${width}.${format}`,
-			cacheOptions: {
-				duration: '1w',
-				directory: '.cache/eleventy-fetch',
-			},
 		});
 
 		return Image.generateHTML(metadata, {
@@ -52,3 +60,28 @@ module.exports = async function (link, title, override, size = 'large') {
 		return '';
 	}
 };
+
+// Returns the screenshot as a Buffer, or null if the service sent back its
+// fallback image (in which case the cached copy is removed so it is retried)
+async function fetchScreenshot(link) {
+	const url = `https://v1.screenshot.11ty.dev/${encodeURIComponent(link)}/opengraph/`;
+	const asset = Fetch.Fetch(url, {
+		duration: '1w',
+		type: 'buffer',
+		directory: '.cache/eleventy-fetch',
+	});
+
+	const buffer = await asset.queue();
+
+	if (isSvg(buffer)) {
+		await asset.destroy();
+		return null;
+	}
+
+	return buffer;
+}
+
+function isSvg(buffer) {
+	const start = buffer.subarray(0, 256).toString('utf8').trimStart().toLowerCase();
+	return start.startsWith('<svg') || start.startsWith('<?xml');
+}
