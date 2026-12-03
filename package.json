@@ -13,7 +13,8 @@
     "prod": "npm run prod:assets && npm run prod:11ty",
     "build": "npm run prod",
     "books": "node scripts/update-books.js",
-    "books:covers": "node scripts/update-book-covers.js"
+    "books:covers": "node scripts/update-book-covers.js",
+    "projects:screenshots": "node scripts/update-project-screenshots.js"
   },
   "keywords": [],
   "author": "",
@@ -37,6 +38,7 @@
     "@11ty/eleventy-img": "7.0.0",
     "@11ty/eleventy-plugin-vite": "^8.0.0",
     "@resvg/resvg-js": "2.6.2",
+    "js-yaml": "4.3.2",
     "netlify-plugin-cache": "1.0.3",
     "playwright": "^1.64.1",
     "satori": "0.33.5",

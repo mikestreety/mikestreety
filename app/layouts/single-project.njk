@@ -16,7 +16,7 @@ layout: default.njk
 		{% if not noScreenshot %}
 		<p>
 			<a href="{{ link }}" class="project-screenshot-link">
-				{% projectScreenshot link, title, screenshot %}
+				{% projectScreenshot link, title, screenshot, 'large', page.fileSlug %}
 			</a>
 		</p>
 		{% endif %}

@@ -1,6 +1,8 @@
 // Renders a screenshot of a project's website, taken when the site is built.
 //
-// Screenshots come from the 11ty screenshot service (so no browser is needed
+// Screenshots committed to build/img/projects/screenshots/<project>.jpg (taken
+// with `npm run projects:screenshots`) are used first. Otherwise they come
+// from the 11ty screenshot service (so no browser is needed
 // on Netlify) and are run through Eleventy Image. Both the fetched screenshot
 // (.cache/eleventy-fetch) and the processed images (.cache/images) are kept
 // between Netlify builds by netlify-plugin-cache, so each site is only
@@ -14,6 +16,7 @@
 //
 // A project can set `screenshot: /assets/img/...` in its front matter to use
 // its own image instead, or `noScreenshot: true` to skip it entirely.
+const fs = require('fs');
 const path = require('path');
 
 const Fetch = require('@11ty/eleventy-fetch');
@@ -21,8 +24,9 @@ const Fetch = require('@11ty/eleventy-fetch');
 const CACHE_DIR = '.cache/images';
 const URL_PATH = '/assets/img/processed/';
 const SOURCE_DIR = 'build/img';
+const SCREENSHOT_DIR = path.join(SOURCE_DIR, 'projects', 'screenshots');
 
-module.exports = async function (link, title, override, size = 'large') {
+module.exports = async function (link, title, override, size = 'large', slug = '') {
 	if (!link && !override) {
 		return '';
 	}
@@ -30,9 +34,12 @@ module.exports = async function (link, title, override, size = 'large') {
 	const { default: Image } = await import('@11ty/eleventy-img');
 
 	try {
+		const committed = slug && path.join(SCREENSHOT_DIR, `${slug}.jpg`);
 		const source = override
 			? path.join(SOURCE_DIR, override.replace(/^\/assets\/img\//, ''))
-			: await fetchScreenshot(link);
+			: committed && fs.existsSync(committed)
+				? committed
+				: await fetchScreenshot(link);
 
 		if (!source) {
 			console.warn(`[projectScreenshot] The screenshot service could not capture ${title} (${link}), it will be retried on the next build`);

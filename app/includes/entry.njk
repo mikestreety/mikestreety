@@ -15,7 +15,7 @@
 
 		{% if entry.data.parent == 'projects' and not entry.data.noScreenshot %}
 			<a href="{{ entry.url }}" class="project-screenshot-link" tabindex="-1" aria-hidden="true">
-				{% projectScreenshot entry.data.link, entry.data.title, entry.data.screenshot, 'small' %}
+				{% projectScreenshot entry.data.link, entry.data.title, entry.data.screenshot, 'small', entry.fileSlug %}
 			</a>
 		{% endif %}
 
