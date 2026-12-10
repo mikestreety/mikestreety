@@ -13,6 +13,8 @@ Gigs, live music, shows and nights out I've attended
 
 | Title | Location | Date |
 | -------- | ------- | ------- |
+| Greg Davies | Brighton Dome, Brighton | 08/12/2026 |
+| Russell Howard | Brighton Dome, Brighton | 28/11/2026 |
 | Embrace | Brighton Dome, Brighton | 17/11/2026 |
 | Gladiators Live Tour | OVO Arena Wembley, London | 08/11/2026 |
 | SpitNights | The Old Market, Hove | 31/10/2026 |
