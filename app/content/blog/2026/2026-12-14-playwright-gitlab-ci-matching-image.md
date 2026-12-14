@@ -1,5 +1,5 @@
 ---
-title: Setting a later job's Docker image from an earlier job in GitLab CI
+title: Changing a Gitlab CI job image based on a previous job
 intro: GitLab CI lets an early job work out a value and use it to pick the image for a later job. We use it to run every project's Playwright tests on the image that matches its own version.
 tags:
   - GitLab
@@ -8,7 +8,9 @@ tags:
   - DevOps
 ---
 
-Every project at Liquid Light includes a shared GitLab CI config, but each one installs its own version of `@playwright/test`. The shared config pinned one `mcr.microsoft.com/playwright` image, which hardly ever matched. When the versions don't match, Playwright can't use the browsers in the image, so every run spent around 45 seconds downloading them again.
+We wanted to determine the image for a job which runs as part of a pipeline off a value calculated in an earlier job.
+
+We have a shared CI library at Liquid Light which includes jobs for running Playwright tests. This has a pinned image in the CI library but the local versions of Playwright installed in a project could differ. If they didn't match, the CI spent about 45 seconds downloading the relevant browsers before running the job.
 
 The fix was to let each project's pipeline choose its own image. It turns out an earlier job can set the image for a later one, and it only takes a few lines.
 
@@ -56,12 +58,9 @@ The test job uses that image and `needs` the install job:
     # Does nothing when the image matches the project's version, downloads the browsers when it doesn't
     - npx playwright install
     - npx playwright test $PLAYWRIGHT_FLAGS
-
-.test:playwright:ci:
-  extends: .test:playwright
   needs:
+    # Don't run before NPM is installed
     - install:npm
-    - build:assets
 ```
 
 ## Why it works
@@ -86,4 +85,4 @@ A job like that silently falls back to the default image. Fine for our lint jobs
 
 The same pattern works for anything with version-tagged images: read the Node version from `.nvmrc` or the PHP version from `composer.json`, write it to a dotenv report, and build the later job's image from it. For us, it means upgrading Playwright in a project moves it to the right image without touching the shared config, and we could delete a whole job and a browser cache along the way.
 
-If you've done this differently, I'd love to hear about it. Give me a shout on Mastodon.
+If you've done this differently, I'd [love to hear about it](/contact).
